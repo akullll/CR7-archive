@@ -1,0 +1,12 @@
+{
+  "name": "cr7-archive",
+  "version": "1.0.0",
+  "description": "An independent Cristiano Ronaldo fan archive, goal globe and 4K poster studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "dev": "node scripts/serve.js",
+    "test": "node --test scripts/check.test.js"
+  }
+}
