@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CR7 — The Ronaldo Archive</title>
+<meta name="description" content="Explore Cristiano Ronaldo’s career. Spin the goal globe, relive the great matches, make a 4K poster and follow Real Madrid.">
+<meta name="theme-color" content="#080809"><link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/anton.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/madrid.webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css"><script type="module" src="main.js"></script></head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-4.4-4.4a2 2 0 0 0-2.8 0L4.5 20"/></symbol>
+<symbol id="earth" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M3 12h18"/></symbol>
+</defs></svg>
+<header><a href="#overview"><img src="assets/mark.svg" width="86" height="30" alt="CR7 home"></a>
+<nav id="nav"><a href="#overview" aria-current="location">Overview</a><a href="#career">Career</a><a href="#goals">Goal Map</a><a href="#matches">Matches</a><a href="#honours">Honours</a><a href="#fixtures">Fixtures</a></nav>
+<button class="pill" data-studio><svg><use href="#photo"/></svg>Poster Studio</button>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button><div id="progress"></div></header>
+<main>
+<section id="overview">
+<div class="portrait"><img id="hero" src="assets/madrid.webp" alt="Cristiano Ronaldo in the Real Madrid number 7 shirt" fetchpriority="high"></div>
+<div class="copy"><p class="kicker">The legacy of</p>
+<h1>Cristiano<br>Ronaldo<img src="assets/signature.svg" alt=""></h1>
+<div class="records"><a href="#goals" title="Through 23 December 2026"><b>992</b><span>Career goals</span></a><a href="#honours"><b>5</b><span>Ballons d’Or</span></a><a href="#honours"><b>5</b><span>Champions Leagues</span></a></div></div>
+<div class="floor"><a class="scroll" href="#career"><i></i>Scroll to explore</a>
+<div class="gallery"><div id="caption" aria-live="polite">Real Madrid<small>2009 – 2018</small></div>
+<div class="photos" id="picks" aria-label="Choose a portrait">
+<button aria-label="Real Madrid portrait" aria-pressed="true" data-key="madrid"><img src="assets/madrid.webp" alt=""></button>
+<button aria-label="Manchester United portrait" aria-pressed="false" data-key="united"><img src="assets/united.webp" alt=""></button>
+<button aria-label="Portugal portrait" aria-pressed="false" data-key="portugal"><img src="assets/portugal.webp" alt=""></button>
+</div></div></div>
+</section>
+<section id="career"><div class="wrap">
+<div class="heading"><p class="kicker">Career timeline</p><h2>The journey</h2></div>
+<div id="rail" role="group" aria-label="Career milestones"></div>
+<div id="era" aria-live="polite"></div>
+</div></section>
+<section id="goals"><div class="wrap">
+<div class="heading"><p class="kicker">Goal map</p><h2>A world of goals</h2></div>
+<div class="atlas"><div id="globeBox"><canvas id="globe" tabindex="0" aria-label="Drag or use arrow keys to rotate the globe. Select goals in the city list."></canvas>
+<div id="tag" hidden></div>
+<div id="tools"><button class="round" id="zin" aria-label="Zoom in">+</button><button class="round" id="zout" aria-label="Zoom out">−</button><button class="round" id="home" aria-label="Reset globe"><svg><use href="#earth"/></svg></button></div>
+<span class="hint">Drag to rotate · Select a gold marker</span></div>
+<div class="finder"><div class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" id="q" aria-label="Search city, country, opponent or year" placeholder="City, country, opponent or year"></div>
+<div class="row"><label class="select"><select id="team" aria-label="Filter by team"><option value="">All teams</option><option>Sporting CP</option><option>Manchester United</option><option>Real Madrid</option><option>Juventus</option><option>Portugal</option><option>Al Nassr</option></select></label><button id="reset" class="link">Reset</button></div>
+<div class="row" id="total" aria-live="polite"></div><div id="list" tabindex="0" aria-label="Goal results"></div>
+</div></div><p class="note">Senior goals through 23 December 2026. Markers show city centres. <button class="link" data-sources>Data sources</button></p></div></section>
+<section id="matches"><div class="wrap"><div class="heading"><p class="kicker">Match archive</p><h2>Legendary nights</h2></div><div id="stories"></div></div></section>
+<section id="honours"><div class="wrap split"><div class="heading"><p class="kicker">Honours</p><h2>Trophy cabinet</h2><p class="intro">From his first Ballon d’Or in Manchester to lifting the European Championship with Portugal.</p></div><div id="awards"></div></div></section>
+<section id="fixtures"><div class="wrap">
+<div class="row top"><div class="heading"><p class="kicker">Real Madrid</p><h2>Matchday</h2></div>
+<label class="select"><select id="zone" aria-label="Fixture time zone"><option value="Asia/Kolkata">India · IST</option><option value="Europe/Madrid">Madrid time</option><option value="local">My time zone</option></select></label></div>
+<div id="feature"></div><div id="schedule"></div>
+<div class="row"><button class="pill" id="more">Show all fixtures</button><a class="link" href="https://www.laliga.com/en-ES/clubs/real-madrid/next-matches" target="_blank" rel="noopener">Official schedule</a></div>
+<p class="note">Schedule checked 27 December 2026. Dates marked TBC are provisional. Select a match to see its countdown.</p>
+</div></section>
+<section id="studio"><div class="wrap"><div class="heading"><p class="kicker">Poster studio</p><h2>Make it yours</h2></div><p class="intro">Design a 4K wallpaper or an A3 print.</p><button class="pill light" data-studio><svg><use href="#photo"/></svg>Open Poster Studio</button></div></section>
+</main>
+<footer class="row"><a href="#overview"><img src="assets/mark.svg" alt="CR7 home" width="70" height="24"></a><span>Independent fan archive · AI-created artwork</span><button class="link" data-sources>Sources & credits</button></footer>
+<dialog id="story" aria-labelledby="storyTitle"><button class="round x" aria-label="Close match">×</button><article></article></dialog>
+<dialog id="sources" aria-labelledby="sourcesTitle"><button class="round x" aria-label="Close credits">×</button>
+<div class="pad"><h3 id="sourcesTitle">Sources & credits</h3>
+<p>This independent tribute uses AI-created portraits and match illustrations. The signature is a decorative graphic.</p><h4>Goals & venues</h4>
+<p>992 senior goals through 23 December 2026, excluding shootout kicks. The archive uses 450 goals for Madrid. The club credits Ronaldo with 451, including a 2010 free kick that deflected off Pepe. Scoring minutes and city names can differ between records.</p>
+<ul><li><a href="https://www.uefa.com/uefanationsleague/news/0257-0e001aafb4e9-7c6ad3889ce0-1000/">UEFA · Portugal goals</a></li>
+<li><a href="https://github.com/azminewasi/Cristiano-Ronaldo-Club-Goals">Club goal records · Azmine Wasi</a></li>
+<li><a href="https://www.ronaldo7.net/goals/ronaldo-goals.html">Ronaldo7 · Scoring timeline</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_senior_career_goals_by_Cristiano_Ronaldo">Senior goal venues</a> · <a href="https://www.messivsronaldo.app/ronaldo-all-goals/">Match details</a></li></ul>
+<h4>Career & fixtures</h4><ul><li><a href="https://www.realmadrid.com/en-US/the-club/history/football-legends/cristiano-ronaldo-dos-santos-aveiro/">Real Madrid · Player history</a></li>
+<li><a href="https://www.uefa.com/uefachampionsleague/news/0253-0d820b46805f-b78ccae2c451-1000--what-uefa-records-does-cristiano-ronaldo-hold/">UEFA · European records</a></li>
+<li><a href="https://www.uefa.com/ballondor/news/0287-195e642735da-0594342b9554-1000--history-of-the-ballon-d-or/">Ballon d’Or winners</a></li><li><a href="https://www.laliga.com/clubes/real-madrid/proximos-partidos">LaLiga · Real Madrid fixtures</a></li></ul>
+<p>Map data from Natural Earth via World Atlas. <a href="assets/geography-licenses.txt">Map licences</a> · <a href="assets/fonts.txt">Font licences</a></p></div></dialog>
+<dialog id="maker" aria-labelledby="studioTitle"><button class="round x" aria-label="Close studio">×</button>
+<div class="workbench"><div class="canvasBox"><canvas id="poster" aria-label="Your poster preview"></canvas></div>
+<div class="panel"><h3 id="studioTitle">Poster Studio</h3>
+<fieldset><legend>Artwork</legend><div id="art" class="photos"></div></fieldset>
+<fieldset><legend>Format</legend><div class="opts" id="formats"><button aria-pressed="true">Desktop</button><button>Phone</button><button>A3 print</button></div></fieldset>
+<fieldset><legend>Style</legend><div class="opts" id="styles"><button aria-pressed="true">Classic</button><button>Noir</button><button>Photo only</button></div></fieldset>
+<div id="typeControl"><label for="titleText">Poster title</label><input id="titleText" maxlength="24" value="Ronaldo"><label for="subText">Caption</label><input id="subText" maxlength="52" value="Real Madrid   /   2009 – 2018"></div>
+<button class="pill light" id="download">Download PNG</button><div id="resolution" aria-live="polite"></div></div></div></dialog></body></html>
